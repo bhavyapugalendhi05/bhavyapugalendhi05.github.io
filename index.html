@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bhavya Pugalendhi - Full Stack Developer Portfolio">
+  <title>Bhavya Pugalendhi | Full Stack Developer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0b1120;
+      color: #e5e7eb;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 90%; max-width: 1100px; margin: auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11,17,32,.95);
+      border-bottom: 1px solid #263247;
+    }
+    nav {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo { font-size: 21px; font-weight: 800; color: #67e8f9; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { color: #cbd5e1; font-size: 14px; }
+    .nav-links a:hover { color: #67e8f9; }
+
+    .hero {
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      padding: 90px 0;
+      background: radial-gradient(circle at 80% 30%, #12304b 0, transparent 35%);
+    }
+    .hero-content { max-width: 750px; }
+    .tag {
+      display: inline-block;
+      color: #67e8f9;
+      border: 1px solid #256477;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+    h1 { font-size: clamp(38px, 7vw, 66px); line-height: 1.12; margin-bottom: 18px; }
+    h1 span { color: #67e8f9; }
+    .hero p { color: #aab8ca; max-width: 650px; font-size: 17px; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      background: #67e8f9;
+      color: #07111f;
+    }
+    .btn-outline {
+      background: transparent;
+      color: #67e8f9;
+      border: 1px solid #67e8f9;
+    }
+
+    section { padding: 75px 0; }
+    .section-title { font-size: 30px; margin-bottom: 10px; }
+    .section-subtitle { color: #94a3b8; margin-bottom: 32px; }
+    .accent { color: #67e8f9; }
+
+    .about-card, .project-card, .education-card {
+      background: #111c30;
+      border: 1px solid #26364d;
+      border-radius: 14px;
+      padding: 25px;
+    }
+    .about-card p { color: #b7c4d5; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .skill-card {
+      background: #111c30;
+      border: 1px solid #26364d;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .skill-card h3 { color: #67e8f9; margin-bottom: 12px; }
+    .skill-card p { color: #b7c4d5; font-size: 14px; }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .project-card { display: flex; flex-direction: column; }
+    .project-card h3 { color: #67e8f9; margin-bottom: 8px; }
+    .project-card p { color: #b7c4d5; font-size: 14px; }
+    .tech { margin: 15px 0; color: #94a3b8; font-size: 12px; }
+    .project-link {
+      color: #67e8f9;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: auto;
+      padding-top: 12px;
+    }
+
+    .education-card h3 { color: #67e8f9; }
+    .education-card p { color: #b7c4d5; }
+
+    .contact-card {
+      background: #111c30;
+      border: 1px solid #26364d;
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .contact-card p { margin: 10px 0; color: #b7c4d5; }
+    .contact-card a { color: #67e8f9; overflow-wrap: anywhere; }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      border-top: 1px solid #263247;
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    @media (max-width: 650px) {
+      nav { align-items: flex-start; flex-direction: column; padding: 15px 0; }
+      .nav-links { flex-wrap: wrap; gap: 12px 18px; }
+      .hero { min-height: 440px; padding: 65px 0; }
+      section { padding: 55px 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="container">
+      <a class="logo" href="#home">Bhavya.</a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <span class="tag">Full Stack Developer</span>
+          <h1>Hello, I'm <span>Bhavya Pugalendhi</span></h1>
+          <p>
+            B.E. student at Prathyusha Engineering College, interested in
+            building responsive web applications and learning modern
+            full-stack development technologies.
+          </p>
+          <div class="buttons">
+            <a class="btn" href="#projects">View My Projects</a>
+            <a class="btn btn-outline" href="#contact">Contact Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About <span class="accent">Me</span></h2>
+        <p class="section-subtitle">A little introduction</p>
+        <div class="about-card">
+          <p>
+            I am an aspiring Full Stack Developer pursuing my B.E. at
+            Prathyusha Engineering College, with an expected graduation year
+            of 2028. I have worked on milestone and capstone projects involving
+            frontend development, backend APIs, and database integration.
+            I enjoy developing practical applications and improving my
+            programming skills through hands-on projects.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">My <span class="accent">Skills</span></h2>
+        <p class="section-subtitle">Technologies and tools I work with</p>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Frontend</h3>
+            <p>HTML, CSS, JavaScript, React.js, Vite</p>
+          </div>
+          <div class="skill-card">
+            <h3>Backend</h3>
+            <p>Node.js, Express.js, REST APIs</p>
+          </div>
+          <div class="skill-card">
+            <h3>Database & Security</h3>
+            <p>MongoDB, Mongoose, JWT, bcryptjs</p>
+          </div>
+          <div class="skill-card">
+            <h3>Programming</h3>
+            <p>Python, JavaScript</p>
+          </div>
+          <div class="skill-card">
+            <h3>Tools</h3>
+            <p>VS Code, Postman, Git, GitHub, Vercel</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">My <span class="accent">Projects</span></h2>
+        <p class="section-subtitle">Some of the applications I have developed</p>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <h3>EcoTrack – Smart Waste Management</h3>
+            <p>
+              A capstone web application for reporting and tracking waste
+              issues. It includes user reports, admin status management,
+              and a municipality connection module.
+            </p>
+            <div class="tech">
+              React.js · Vite · Node.js · Express.js · MongoDB · JWT
+            </div>
+            <a class="project-link" href="https://ecotrack-livid.vercel.app/" target="_blank" rel="noopener">View Live Project ↗</a>
+          </article>
+
+          <article class="project-card">
+            <h3>ShopSphere – E-commerce Website</h3>
+            <p>
+              A milestone project that allows users to browse products and
+              view product details using the Fake Store API.
+            </p>
+            <div class="tech">
+              React.js · Vite · JavaScript · HTML · CSS · Fake Store API
+            </div>
+            <a class="project-link" href="https://shopsphere-ecommerce-pec.vercel.app/" target="_blank" rel="noopener">View Live Project ↗</a>
+          </article>
+
+          <article class="project-card">
+            <h3>Income Expense Tracker</h3>
+            <p>
+              A web application designed to help users record and track
+              their daily income and expenses.
+            </p>
+            <div class="tech">HTML · CSS · JavaScript</div>
+            <a class="project-link" href="https://income-expense-tracker-pec.vercel.app/" target="_blank" rel="noopener">View Live Project ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <h2 class="section-title">My <span class="accent">Education</span></h2>
+        <p class="section-subtitle">Academic background</p>
+        <div class="education-card">
+          <h3>Bachelor of Engineering (B.E.)</h3>
+          <p>Prathyusha Engineering College, Chennai</p>
+          <p>Expected Graduation: 2028</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Get In <span class="accent">Touch</span></h2>
+        <p class="section-subtitle">Let's connect</p>
+        <div class="contact-card">
+          <p><strong>Email:</strong> <a href="mailto:bhavyapugalendi@gmail.com">bhavyapugalendi@gmail.com</a></p>
+          <p><strong>Phone:</strong> <a href="tel:+916369071017">+91 6369071017</a></p>
+          <p><strong>GitHub:</strong> <a href="https://github.com/bhavyapugalendhi05" target="_blank" rel="noopener">github.com/bhavyapugalendhi05</a></p>
+          <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/bhavya-pugalendhi-697a10423/" target="_blank" rel="noopener">View LinkedIn Profile</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Bhavya Pugalendhi. All rights reserved.
+  </footer>
+</body>
+</html>
