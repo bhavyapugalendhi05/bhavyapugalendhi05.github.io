@@ -1,319 +1,317 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Bhavya Pugalendhi - Full Stack Developer Portfolio">
-  <title>Bhavya Pugalendhi | Full Stack Developer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhavya Pugalendhi | Full Stack Developer</title>
+<meta name="description" content="Bhavya Pugalendhi - Full Stack Developer Portfolio">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: #0b1120;
-      color: #e5e7eb;
-      line-height: 1.7;
-    }
-    a { color: inherit; text-decoration: none; }
-    .container { width: 90%; max-width: 1100px; margin: auto; }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(11,17,32,.95);
-      border-bottom: 1px solid #263247;
-    }
-    nav {
-      min-height: 70px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .logo { font-size: 21px; font-weight: 800; color: #67e8f9; }
-    .nav-links { display: flex; gap: 24px; list-style: none; }
-    .nav-links a { color: #cbd5e1; font-size: 14px; }
-    .nav-links a:hover { color: #67e8f9; }
-
-    .hero {
-      min-height: 540px;
-      display: flex;
-      align-items: center;
-      padding: 90px 0;
-      background: radial-gradient(circle at 80% 30%, #12304b 0, transparent 35%);
-    }
-    .hero-content { max-width: 750px; }
-    .profile-photo {
-  width: 190px;
-  height: 190px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 4px solid #67e8f9;
-  box-shadow: 0 0 25px rgba(103, 232, 249, 0.3);
-  margin-bottom: 24px;
+<style>
+:root {
+  --bg: #090909;
+  --card: #111318;
+  --blue: #2878ed;
+  --cyan: #08b9dc;
+  --text: #f5f7fb;
+  --muted: #a5a8b2;
 }
-    .tag {
-      display: inline-block;
-      color: #67e8f9;
-      border: 1px solid #256477;
-      padding: 6px 14px;
-      border-radius: 30px;
-      font-size: 13px;
-      margin-bottom: 22px;
-    }
-    h1 { font-size: clamp(38px, 7vw, 66px); line-height: 1.12; margin-bottom: 18px; }
-    h1 span { color: #67e8f9; }
-    .hero p { color: #aab8ca; max-width: 650px; font-size: 17px; }
-    .buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
-    .btn {
-      display: inline-block;
-      padding: 11px 22px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 14px;
-      background: #67e8f9;
-      color: #07111f;
-    }
-    .btn-outline {
-      background: transparent;
-      color: #67e8f9;
-      border: 1px solid #67e8f9;
-    }
+* { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Poppins',sans-serif;
+  line-height:1.7;
+}
+a { color:inherit; text-decoration:none; }
+.container { width: min(1100px,90%); margin:auto; }
+header {
+  position:sticky; top:0; z-index:100;
+  background:rgba(9,9,9,.94);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid #202027;
+}
+nav {
+  min-height:75px; display:flex;
+  align-items:center; justify-content:space-between;
+}
+.logo {
+  font-size:25px; font-weight:800;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  -webkit-background-clip:text; color:transparent;
+}
+.nav-links { display:flex; gap:35px; }
+.nav-links a { color:#ddd; font-weight:600; transition:.3s; }
+.nav-links a:hover { color:var(--cyan); }
+.menu-btn { display:none; background:none; border:0; color:white; font-size:28px; cursor:pointer; }
 
-    section { padding: 75px 0; }
-    .section-title { font-size: 30px; margin-bottom: 10px; }
-    .section-subtitle { color: #94a3b8; margin-bottom: 32px; }
-    .accent { color: #67e8f9; }
+.hero {
+  min-height:calc(100vh - 75px);
+  display:flex; align-items:center;
+  padding:70px 0;
+}
+.hero-grid {
+  display:grid; grid-template-columns:1.2fr .8fr;
+  gap:50px; align-items:center;
+}
+.hero h1 { font-size:clamp(38px,5vw,65px); line-height:1.2; margin-bottom:12px; }
+.gradient {
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  -webkit-background-clip:text; color:transparent;
+}
+.hero h2 { font-size:27px; color:#777; margin-bottom:22px; }
+.hero p { color:var(--muted); font-size:17px; max-width:650px; }
+.profile-wrap { display:flex; justify-content:center; }
+.profile {
+  width:340px; height:340px; object-fit:cover;
+  border-radius:50%; border:5px solid #dcecf5;
+  box-shadow:0 0 45px rgba(0,155,255,.25);
+}
+.btn {
+  display:inline-block; padding:13px 27px;
+  border-radius:35px; font-weight:600;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  color:white; margin-top:27px; transition:.3s;
+}
+.btn:hover { transform:translateY(-4px); box-shadow:0 8px 25px #087bb855; }
+.socials { display:flex; gap:15px; margin-top:25px; }
+.socials a {
+  border:1px solid #282c35; padding:10px 16px;
+  border-radius:10px; color:#aaa; transition:.3s;
+}
+.socials a:hover { color:var(--cyan); border-color:var(--cyan); }
 
-    .about-card, .project-card, .education-card {
-      background: #111c30;
-      border: 1px solid #26364d;
-      border-radius: 14px;
-      padding: 25px;
-    }
-    .about-card p { color: #b7c4d5; }
+section { padding:90px 0; scroll-margin-top:75px; }
+.section-title {
+  font-size:35px; text-align:center; margin-bottom:45px;
+}
+.section-title span { color:var(--cyan); }
+.about-text {
+  max-width:850px; margin:auto; text-align:center;
+  color:var(--muted); font-size:16px;
+}
+.education-card, .project-card, .skill-card {
+  background:var(--card); border:1px solid #242832;
+  border-radius:15px; padding:25px;
+}
+.education-card { max-width:800px; margin:auto; }
+.education-card h3 { color:var(--cyan); margin-bottom:8px; }
+.education-card p { color:var(--muted); }
 
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-    }
-    .skill-card {
-      background: #111c30;
-      border: 1px solid #26364d;
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .skill-card h3 { color: #67e8f9; margin-bottom: 12px; }
-    .skill-card p { color: #b7c4d5; font-size: 14px; }
+.skills-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+}
+.skill-card h3 { color:var(--cyan); margin-bottom:12px; }
+.skill-card p { color:var(--muted); }
 
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-    .project-card { display: flex; flex-direction: column; }
-    .project-card h3 { color: #67e8f9; margin-bottom: 8px; }
-    .project-card p { color: #b7c4d5; font-size: 14px; }
-    .tech { margin: 15px 0; color: #94a3b8; font-size: 12px; }
-    .project-link {
-      color: #67e8f9;
-      font-size: 14px;
-      font-weight: 600;
-      margin-top: auto;
-      padding-top: 12px;
-    }
-
-    .education-card h3 { color: #67e8f9; }
-    .education-card p { color: #b7c4d5; }
-
-    .contact-card {
-      background: #111c30;
-      border: 1px solid #26364d;
-      border-radius: 14px;
-      padding: 28px;
-    }
-    .contact-card p { margin: 10px 0; color: #b7c4d5; }
-    .contact-card a { color: #67e8f9; overflow-wrap: anywhere; }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      border-top: 1px solid #263247;
-      color: #94a3b8;
-      font-size: 13px;
-    }
-
-    @media (max-width: 650px) {
-      nav { align-items: flex-start; flex-direction: column; padding: 15px 0; }
-      .nav-links { flex-wrap: wrap; gap: 12px 18px; }
-      .hero { min-height: 440px; padding: 65px 0; }
-      section { padding: 55px 0; }
-    }
-  </style>
+.projects-grid {
+  display:grid; grid-template-columns:repeat(2,1fr); gap:22px;
+}
+.project-card { transition:.3s; }
+.project-card:hover { transform:translateY(-6px); border-color:var(--cyan); }
+.project-card h3 { color:var(--cyan); margin-bottom:12px; }
+.project-card p { color:var(--muted); margin-bottom:14px; }
+.tech { font-size:13px; color:#8dcce0; margin-bottom:18px; }
+.project-link { color:#36bce8; font-weight:600; }
+.contact-box {
+  max-width:750px; margin:auto; text-align:center;
+  background:var(--card); border:1px solid #242832;
+  border-radius:16px; padding:35px;
+}
+.contact-box p { color:var(--muted); margin:12px 0; overflow-wrap:anywhere; }
+.contact-box a { color:var(--cyan); }
+footer {
+  text-align:center; padding:25px;
+  color:#777; border-top:1px solid #222;
+}
+@media(max-width:800px) {
+  .hero-grid { grid-template-columns:1fr; text-align:center; }
+  .profile-wrap { grid-row:1; }
+  .profile { width:250px; height:250px; }
+  .hero p { margin:auto; }
+  .socials { justify-content:center; }
+  .skills-grid { grid-template-columns:repeat(2,1fr); }
+  .nav-links {
+    display:none; position:absolute; top:75px; left:0; width:100%;
+    background:#101116; flex-direction:column; gap:0; padding:12px 5%;
+  }
+  .nav-links.show { display:flex; }
+  .nav-links a { padding:12px 0; }
+  .menu-btn { display:block; }
+}
+@media(max-width:550px) {
+  .skills-grid,.projects-grid { grid-template-columns:1fr; }
+  .section-title { font-size:29px; }
+  section { padding:65px 0; }
+}
+</style>
 </head>
 
 <body>
-  <header>
-    <nav class="container">
-      <a class="logo" href="#home">Bhavya.</a>
-      <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+<header>
+  <nav class="container">
+    <a href="#home" class="logo">Bhavya Pugalendhi</a>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#home" onclick="closeMenu()">Home</a>
+      <a href="#about" onclick="closeMenu()">About</a>
+      <a href="#education" onclick="closeMenu()">Education</a>
+      <a href="#skills" onclick="closeMenu()">Skills</a>
+      <a href="#projects" onclick="closeMenu()">Projects</a>
+      <a href="#contact" onclick="closeMenu()">Contact</a>
+    </div>
+  </nav>
+</header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="container">
-        <div class="hero-content">
-          <img src="profile.png.png"
-     alt="Bhavya Pugalendhi"
-     class="profile-photo">
-          <span class="tag">Full Stack Developer</span>
-          <h1>Hello, I'm <span>Bhavya Pugalendhi</span></h1>
-          <p>
-            B.E. student at Prathyusha Engineering College, interested in
-            building responsive web applications and learning modern
-            full-stack development technologies.
-          </p>
-          <div class="buttons">
-            <a class="btn" href="#projects">View My Projects</a>
-            <a class="btn btn-outline" href="#contact">Contact Me</a>
-          </div>
-        </div>
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <h1>Hi, I'm <span class="gradient">Bhavya Pugalendhi</span></h1>
+      <h2>Full Stack Developer</h2>
+      <p>
+        I am an aspiring Full Stack Developer pursuing B.E. at
+        Prathyusha Engineering College. I enjoy building responsive
+        web applications and solving real-world problems through technology.
+      </p>
+      <a class="btn" href="Bhavya-Resume.pdf.pdf" download>↓ Download Resume</a>
+      <div class="socials">
+        <a href="https://github.com/bhavyapugalendhi05" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/bhavya-pugalendhi-697a10423" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:bhavyapugalendi@gmail.com">Email</a>
       </div>
-    </section>
+    </div>
+    <div class="profile-wrap">
+      <img class="profile" src="profile.png.png" alt="Bhavya Pugalendhi profile photo">
+    </div>
+  </div>
+</section>
 
-    <section id="about">
-      <div class="container">
-        <h2 class="section-title">About <span class="accent">Me</span></h2>
-        <p class="section-subtitle">A little introduction</p>
-        <div class="about-card">
-          <p>
-            I am an aspiring Full Stack Developer pursuing my B.E. at
-            Prathyusha Engineering College, with an expected graduation year
-            of 2028. I have worked on milestone and capstone projects involving
-            frontend development, backend APIs, and database integration.
-            I enjoy developing practical applications and improving my
-            programming skills through hands-on projects.
-          </p>
-        </div>
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">About <span>Me</span></h2>
+    <p class="about-text">
+      I am a B.E. student at Prathyusha Engineering College, graduating
+      in 2028, with an interest in Full Stack Development. I have practical
+      experience building web applications through academic milestone
+      projects and my capstone project. I enjoy learning new technologies
+      and developing useful, user-friendly applications.
+    </p>
+  </div>
+</section>
+
+<section id="education">
+  <div class="container">
+    <h2 class="section-title">My <span>Education</span></h2>
+    <div class="education-card">
+      <h3>Bachelor of Engineering</h3>
+      <h4>Prathyusha Engineering College, Chennai</h4>
+      <p>Expected Graduation: 2028</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title">My <span>Skills</span></h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Frontend</h3>
+        <p>HTML · CSS · JavaScript · React.js · Vite</p>
       </div>
-    </section>
-
-    <section id="skills">
-      <div class="container">
-        <h2 class="section-title">My <span class="accent">Skills</span></h2>
-        <p class="section-subtitle">Technologies and tools I work with</p>
-
-        <div class="skills-grid">
-          <div class="skill-card">
-            <h3>Frontend</h3>
-            <p>HTML, CSS, JavaScript, React.js, Vite</p>
-          </div>
-          <div class="skill-card">
-            <h3>Backend</h3>
-            <p>Node.js, Express.js, REST APIs</p>
-          </div>
-          <div class="skill-card">
-            <h3>Database & Security</h3>
-            <p>MongoDB, Mongoose, JWT, bcryptjs</p>
-          </div>
-          <div class="skill-card">
-            <h3>Programming</h3>
-            <p>Python, JavaScript</p>
-          </div>
-          <div class="skill-card">
-            <h3>Tools</h3>
-            <p>VS Code, Postman, Git, GitHub, Vercel</p>
-          </div>
-        </div>
+      <div class="skill-card">
+        <h3>Backend</h3>
+        <p>Node.js · Express.js · REST APIs</p>
       </div>
-    </section>
-
-    <section id="projects">
-      <div class="container">
-        <h2 class="section-title">My <span class="accent">Projects</span></h2>
-        <p class="section-subtitle">Some of the applications I have developed</p>
-
-        <div class="projects-grid">
-          <article class="project-card">
-            <h3>EcoTrack – Smart Waste Management</h3>
-            <p>
-              A capstone web application for reporting and tracking waste
-              issues. It includes user reports, admin status management,
-              and a municipality connection module.
-            </p>
-            <div class="tech">
-              React.js · Vite · Node.js · Express.js · MongoDB · JWT
-            </div>
-            <a class="project-link" href="https://ecotrack-livid.vercel.app/" target="_blank" rel="noopener">View Live Project ↗</a>
-          </article>
-
-          <article class="project-card">
-            <h3>ShopSphere – E-commerce Website</h3>
-            <p>
-              A milestone project that allows users to browse products and
-              view product details using the Fake Store API.
-            </p>
-            <div class="tech">
-              React.js · Vite · JavaScript · HTML · CSS · Fake Store API
-            </div>
-            <a class="project-link" href="https://shopsphere-ecommerce-pec.vercel.app/" target="_blank" rel="noopener">View Live Project ↗</a>
-          </article>
-
-          <article class="project-card">
-            <h3>Income Expense Tracker</h3>
-            <p>
-              A web application designed to help users record and track
-              their daily income and expenses.
-            </p>
-            <div class="tech">HTML · CSS · JavaScript</div>
-            <a class="project-link" href="https://income-expense-tracker-pec.vercel.app/" target="_blank" rel="noopener">View Live Project ↗</a>
-          </article>
-        </div>
+      <div class="skill-card">
+        <h3>Database</h3>
+        <p>MongoDB · Mongoose</p>
       </div>
-    </section>
-
-    <section id="education">
-      <div class="container">
-        <h2 class="section-title">My <span class="accent">Education</span></h2>
-        <p class="section-subtitle">Academic background</p>
-        <div class="education-card">
-          <h3>Bachelor of Engineering (B.E.)</h3>
-          <p>Prathyusha Engineering College, Chennai</p>
-          <p>Expected Graduation: 2028</p>
-        </div>
+      <div class="skill-card">
+        <h3>Programming</h3>
+        <p>Python · JavaScript</p>
       </div>
-    </section>
-
-    <section id="contact">
-      <div class="container">
-        <h2 class="section-title">Get In <span class="accent">Touch</span></h2>
-        <p class="section-subtitle">Let's connect</p>
-        <div class="contact-card">
-          <p><strong>Email:</strong> <a href="mailto:bhavyapugalendi@gmail.com">bhavyapugalendi@gmail.com</a></p>
-          <p><strong>Phone:</strong> <a href="tel:+916369071017">+91 6369071017</a></p>
-          <p><strong>GitHub:</strong> <a href="https://github.com/bhavyapugalendhi05" target="_blank" rel="noopener">github.com/bhavyapugalendhi05</a></p>
-          <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/bhavya-pugalendhi-697a10423/" target="_blank" rel="noopener">View LinkedIn Profile</a></p>
-        </div>
+      <div class="skill-card">
+        <h3>Authentication</h3>
+        <p>JWT · bcryptjs</p>
       </div>
-    </section>
-  </main>
+      <div class="skill-card">
+        <h3>Tools</h3>
+        <p>VS Code · Postman · Git · GitHub · Vercel</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <footer>
-    © 2026 Bhavya Pugalendhi. All rights reserved.
-  </footer>
+<section id="projects">
+  <div class="container">
+    <h2 class="section-title">My <span>Projects</span></h2>
+    <div class="projects-grid">
+
+      <article class="project-card">
+        <h3>EcoTrack – Smart Waste Management System</h3>
+        <p>
+          A capstone project that helps users report waste-related issues,
+          track report status and provides administrative controls for
+          managing reports. It also includes a municipality connection module.
+        </p>
+        <div class="tech">React.js · Vite · Node.js · Express.js · MongoDB · JWT</div>
+        <a class="project-link" href="https://ecotrack-livid.vercel.app/" target="_blank" rel="noopener">View Live Project ↗</a>
+      </article>
+
+      <article class="project-card">
+        <h3>ShopSphere – E-Commerce Website</h3>
+        <p>
+          A responsive e-commerce application where users can browse
+          products and view product details using the Fake Store API.
+        </p>
+        <div class="tech">React.js · Vite · JavaScript · HTML · CSS · Fake Store API</div>
+        <a class="project-link" href="https://shopsphere-ecommerce-pec.vercel.app/" target="_blank" rel="noopener">View Live Project ↗</a>
+      </article>
+
+      <article class="project-card">
+        <h3>Income Expense Tracker</h3>
+        <p>
+          A simple web application designed to record and track daily
+          income and expenses, helping users monitor their finances.
+        </p>
+        <div class="tech">HTML · CSS · JavaScript</div>
+        <a class="project-link" href="https://income-expense-tracker-pec.vercel.app/" target="_blank" rel="noopener">View Live Project ↗</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Contact <span>Me</span></h2>
+    <div class="contact-box">
+      <p>Feel free to contact me for opportunities and collaborations.</p>
+      <p>Email: <a href="mailto:bhavyapugalendi@gmail.com">bhavyapugalendi@gmail.com</a></p>
+      <p>Phone: <a href="tel:+916369071017">+91 6369071017</a></p>
+      <p>Location: Chennai, Tamil Nadu</p>
+      <p>GitHub: <a href="https://github.com/bhavyapugalendhi05" target="_blank" rel="noopener">bhavyapugalendhi05</a></p>
+      <p>LinkedIn: <a href="https://linkedin.com/in/bhavya-pugalendhi-697a10423" target="_blank" rel="noopener">Bhavya Pugalendhi</a></p>
+      <a class="btn" href="mailto:bhavyapugalendi@gmail.com">Send Email</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  © 2026 Bhavya Pugalendhi. All Rights Reserved.
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('show');
+}
+function closeMenu() {
+  document.getElementById('navLinks').classList.remove('show');
+}
+</script>
 </body>
 </html>
